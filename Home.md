@@ -1,7 +1,12 @@
 # Snipy Wiki
 
-{{프로젝트 한 줄 소개}}
-프로젝트 소개는 [메인 README](https://github.com/Team-likelion-3rd-Project/likelion-devops-7th-3rd-team03)를 참고해주세요.
+> **단축 URL·QR 생성부터 유입 데이터 분석까지, 스마트한 마케팅 팀을 위한 올인원 링크 관리 플랫폼**
+> 
+> 프로젝트 소개는 [메인 README](https://github.com/Team-likelion-3rd-Project/likelion-devops-7th-3rd-team03)를 참고해주세요.
+
+---
+
+## 문서 목록
 
 ## 문서 목록
 
