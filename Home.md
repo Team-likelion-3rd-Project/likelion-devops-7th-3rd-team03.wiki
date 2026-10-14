@@ -1,4 +1,4 @@
-# team-03 Wiki
+# Snipy Wiki
 
 {{프로젝트 한 줄 소개}}
 프로젝트 소개는 [메인 README](https://github.com/Team-likelion-3rd-Project/likelion-devops-7th-3rd-team03)를 참고해주세요.
