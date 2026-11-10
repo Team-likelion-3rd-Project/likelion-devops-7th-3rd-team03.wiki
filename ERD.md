@@ -9,85 +9,7 @@
 
 ## ERD (개념)
 
-```mermaid
-erDiagram
-    users ||--o{ refresh_tokens : "발급"
-    users ||--o{ workspace_members : "소속"
-    workspaces ||--o{ workspace_members : "멤버"
-    users |o--o| workspaces : "개인 워크스페이스"
-    workspaces ||--o{ links : "소유"
-    users ||--o{ links : "생성"
-    links ||--o{ link_daily_stats : "집계"
-    links ||--o{ link_daily_dimension_stats : "집계"
-
-    users {
-        BIGINT id PK
-        VARCHAR user_id UK
-        VARCHAR provider UK
-        VARCHAR social_id UK
-        VARCHAR nickname
-        VARCHAR profile_image_url
-        VARCHAR email
-        VARCHAR status
-        DATETIME created_at
-        DATETIME updated_at
-    }
-    refresh_tokens {
-        BIGINT id PK
-        BIGINT user_id FK
-        VARCHAR token_hash UK
-        DATETIME expires_at
-        DATETIME created_at
-    }
-    workspaces {
-        BIGINT id PK
-        VARCHAR workspace_id UK
-        VARCHAR name
-        BOOLEAN is_personal
-        BIGINT personal_owner_id FK
-        VARCHAR invite_code UK
-        VARCHAR status
-        DATETIME created_at
-        DATETIME updated_at
-    }
-    workspace_members {
-        BIGINT id PK
-        BIGINT workspace_id FK
-        BIGINT user_id FK
-        VARCHAR role
-        DATETIME joined_at
-    }
-    links {
-        BIGINT id PK
-        VARCHAR link_id UK
-        BIGINT user_id FK
-        BIGINT workspace_id FK
-        VARCHAR slug UK
-        VARCHAR title
-        VARCHAR original_url
-        BOOLEAN is_visible
-        DATETIME expires_at
-        DATETIME created_at
-        DATETIME updated_at
-    }
-    link_daily_stats {
-        BIGINT id PK
-        BIGINT link_id FK
-        DATE stat_date
-        INT click_count
-        INT visitor_count
-    }
-    link_daily_dimension_stats {
-        BIGINT id PK
-        BIGINT link_id FK
-        DATE stat_date
-        VARCHAR dimension_type
-        VARCHAR dimension_value
-        INT click_count
-    }
-```
-
-> 클릭 원본 로그(구 `click_events`)는 `V5` 마이그레이션에서 MySQL 테이블이 제거되었으며, Data Firehose를 통해 S3에 적재된 후 Athena 배치로 집계됩니다.
+![Snipy ERD](images/diagrams/erd.drawio.png)
 
 ---
 
@@ -127,10 +49,10 @@ CREATE TABLE users (
 
 CREATE INDEX idx_users_created_at ON users(created_at);
 ```
-> **설계 노트 (탈퇴)**:
-> - 탈퇴하면 행을 지우지 않고 `status`를 `WITHDRAWN`으로 바꾼 뒤 개인정보를 파기합니다. 닉네임은 `탈퇴한 사용자`, 이메일은 빈 문자열, 프로필 이미지는 NULL로 바꿉니다.
-> - `social_id`는 `withdrawn:{user_id}`로 바꿉니다. `(provider, social_id)` 유니크 제약을 비워, 같은 소셜 계정으로 다시 가입할 수 있게 하기 위해서입니다.
-> - 링크는 워크스페이스가 소유하므로 탈퇴해도 공유 워크스페이스의 링크와 통계는 남습니다. 탈퇴자의 개인 워크스페이스는 `DELETED`가 됩니다.
+**탈퇴 처리**
+- 탈퇴하면 행을 지우지 않고 `status`를 `WITHDRAWN`으로 바꾼 뒤 개인정보를 파기합니다. 닉네임은 `탈퇴한 사용자`, 이메일은 빈 문자열, 프로필 이미지는 NULL로 바꿉니다.
+- `social_id`는 `withdrawn:{user_id}`로 바꿉니다. `(provider, social_id)` 유니크 제약을 비워, 같은 소셜 계정으로 다시 가입할 수 있게 하기 위해서입니다.
+- 링크는 워크스페이스가 소유하므로 탈퇴해도 공유 워크스페이스의 링크와 통계는 남습니다. 탈퇴자의 개인 워크스페이스는 `DELETED`가 됩니다.
 
 ---
 
@@ -160,10 +82,10 @@ CREATE TABLE refresh_tokens (
 
 CREATE INDEX idx_refresh_tokens_user_id ON refresh_tokens (user_id);
 ```
-> **설계 노트 (DB 저장 배경)**:
-> - **로그아웃 및 강제 만료 통제**: 무상태 JWT와 달리 DB 레코드 삭제로 즉시 무효화가 가능합니다.
-> - **토큰 탈취 방지 (Rotation)**: 재발급 시 기존 레코드를 폐기하고 신규 토큰을 발급하는 원자적 트랜잭션을 보장합니다.
-> - **보안**: 원본 토큰 대신 SHA-256 해시값만 저장하여 DB 유출 시에도 안전합니다.
+**DB에 저장하는 이유**
+- 무상태 JWT와 달리 레코드를 지우면 즉시 무효화되어, 로그아웃과 강제 만료가 가능합니다.
+- 재발급할 때 기존 토큰을 폐기하고 새 토큰을 발급해, 탈취된 토큰을 다시 쓸 수 없게 합니다.
+- 원본 토큰 대신 SHA-256 해시만 저장해, DB가 유출돼도 토큰을 쓸 수 없습니다.
 
 ---
 
@@ -205,9 +127,9 @@ CREATE TABLE workspaces (
     CONSTRAINT chk_workspaces_status CHECK (status IN ('ACTIVE', 'DELETED'))
 ) ENGINE=InnoDB COMMENT '워크스페이스(팀). 링크를 소유한다';
 ```
-> **설계 노트**:
-> - **개인 워크스페이스**: `personal_owner_id`의 UNIQUE 제약으로 사용자당 개인 워크스페이스가 하나만 생깁니다. CHECK 제약이 `is_personal`과 `personal_owner_id`가 서로 어긋나지 않게 막습니다.
-> - **소프트 삭제**: 워크스페이스를 삭제하면 행을 지우지 않고 `status`를 `DELETED`로 바꿔, 소속 링크의 통계 FK를 보존합니다.
+**개인 워크스페이스와 삭제**
+- `personal_owner_id`의 UNIQUE 제약으로 사용자당 개인 워크스페이스가 하나만 생기고, CHECK 제약이 `is_personal`과 `personal_owner_id`가 서로 어긋나지 않게 막습니다.
+- 워크스페이스를 삭제하면 행을 지우지 않고 `status`를 `DELETED`로 바꿔, 소속 링크의 통계 FK를 보존합니다.
 
 ---
 
@@ -238,9 +160,10 @@ CREATE TABLE workspace_members (
     INDEX idx_workspace_members_user_id (user_id)
 ) ENGINE=InnoDB COMMENT '워크스페이스 멤버와 역할';
 ```
-> **설계 노트**:
-> - 초대 코드로 합류하면 `MEMBER`로 시작합니다. 워크스페이스에는 관리자가 최소 1명 있어야 하며, 마지막 관리자가 탈퇴하면 남은 멤버에게 관리자를 승계합니다.
-> - `(workspace_id, user_id)` 복합 UNIQUE로 같은 사람이 한 워크스페이스에 두 번 합류하지 않습니다.
+**역할 규칙**
+- 초대 코드로 합류하면 `MEMBER`로 시작합니다.
+- 워크스페이스에는 관리자가 최소 1명 있어야 하며, 마지막 관리자가 탈퇴하면 가장 먼저 합류한 멤버에게 관리자를 승계합니다.
+- `(workspace_id, user_id)` 복합 UNIQUE로 같은 사람이 한 워크스페이스에 두 번 합류하지 않습니다.
 
 ---
 
@@ -296,10 +219,10 @@ ALTER TABLE links
 ALTER TABLE links
     MODIFY COLUMN workspace_id BIGINT NOT NULL COMMENT '소유 워크스페이스 (workspaces.id)';
 ```
-> **설계 노트**:
-> - **팀 소유**: 담당자가 바뀌거나 팀을 나가도 링크와 통계가 워크스페이스에 남도록, 소유자를 사용자에서 워크스페이스로 옮겼습니다. 링크 목록은 `idx_links_workspace_visible` 인덱스로 조회합니다.
-> - **Soft Delete**: 링크 삭제 시 물리 삭제가 아닌 `is_visible = false` 처리하여 할당량을 복구하고 기존 통계 데이터(FK)를 보존합니다.
-> - **콜레이션(`ascii_bin`)**: 대소문자를 구분하여 Base62(62^7) 슬러그의 유일성 공간을 온전히 보장합니다.
+**소유와 삭제**
+- 담당자가 바뀌거나 팀을 나가도 링크와 통계가 남도록, 소유자를 사용자에서 워크스페이스로 옮겼습니다. 링크 목록은 `idx_links_workspace_visible` 인덱스로 조회합니다.
+- 링크를 삭제하면 행을 지우지 않고 `is_visible = false`로 바꿔, 링크 개수 한도에서 빼고 기존 통계 데이터(FK)는 보존합니다.
+- slug는 `ascii_bin` 콜레이션으로 대소문자를 구분해, Base62 7자리 조합을 모두 쓸 수 있습니다.
 
 ---
 
@@ -364,7 +287,9 @@ CREATE TABLE link_daily_dimension_stats (
 
 CREATE INDEX idx_dim_stats_link_date_type ON link_daily_dimension_stats(link_id, stat_date, dimension_type);
 ```
-> **설계 노트**: `COUNTRY`, `OS`, `BROWSER`, `HOUR`는 처음 스키마 이후에 추가한 차원입니다(#208). `dimension_type`이 문자열 컬럼이라 스키마 변경 없이 값만 늘렸으므로, DDL 주석에는 처음의 세 종류만 남아 있습니다. `REGION`은 국가 코드와 시·도 코드를 합친 값(예: `KR-11`)이고, `HOUR`는 KST 기준 두 자리 시각입니다.
+**차원 값**
+- `COUNTRY`, `OS`, `BROWSER`, `HOUR`는 처음 스키마 이후에 추가한 차원입니다(#208). `dimension_type`이 문자열 컬럼이라 스키마 변경 없이 값만 늘렸으므로, DDL 주석에는 처음의 세 종류만 남아 있습니다.
+- `REGION`은 국가 코드와 시·도 코드를 합친 값(예: `KR-11`)이고, `HOUR`는 KST 기준 두 자리 시각입니다.
 
 ## 클릭 로그 파이프라인 (S3 + Athena)
 

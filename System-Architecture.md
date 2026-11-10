@@ -52,22 +52,7 @@ Snipy는 마케팅 팀이 캠페인 링크를 공동으로 관리하는 단축 U
 | 원본 URL 캐시 | 파레토 법칙에 의해 상위 20%의 링크에 클릭의 80%가 집중된다고 가정해, 원본 URL을 Redis에 캐시하고 캐시에 없을 때만 DB 조회 |
 | 클릭 기록 비동기 처리 | 클릭 기록은 302 응답을 반환한 뒤 별도 스레드에서 처리해, 기록이 밀리거나 실패해도 응답 시간에 영향 없음 |
 
-```mermaid
-sequenceDiagram
-    participant U as 사용자
-    participant R as redirect-service
-    participant C as Redis
-    participant D as MySQL
-    U->>R: 단축 URL 요청 (GET /{slug})
-    R->>C: 원본 URL 조회
-    alt 캐시에 없으면
-        R->>D: DB 조회 후 캐시에 저장
-    end
-    R-->>U: 302 응답 (원본 URL로 이동)
-    Note over R: 이후는 응답과 분리해 처리
-    R->>C: 당일 클릭·방문자 수 갱신
-    R->>R: 클릭 이벤트 기록 (2장)
-```
+![리다이렉트 요청 처리](images/diagrams/redirect-sequence.drawio.png)
 
 클릭 기록을 응답 이후로 미뤄도 최종 통계의 정확도는 유지됩니다. 대시보드의 "오늘 클릭 수"는 빠른 확인용 잠정값이고, 최종 통계는 다음 날 배치가 원본 클릭 로그 전체를 다시 집계해 확정하기 때문입니다.
 
@@ -100,20 +85,6 @@ sequenceDiagram
 ### 환경별 도구
 
 수집과 집계 도구는 환경마다 다르지만 역할은 같습니다. AWS에서는 관리형 서비스를, 온프렘에서는 같은 역할의 오픈소스를 사용합니다.
-
-```mermaid
-flowchart LR
-    subgraph dev[dev · 온프렘]
-        R1[redirect-service] -->|로그 파일| FB[Fluent Bit]
-        FB --> SW[(SeaweedFS)]
-        SW --> DK[DuckDB 배치] --> M1[(MySQL)]
-    end
-    subgraph prod[prod · AWS]
-        R2[redirect-service] --> FH[Kinesis Firehose]
-        FH --> S3[(S3)]
-        S3 --> AT[Athena 배치] --> M2[(RDS MySQL)]
-    end
-```
 
 | 역할 | dev (온프렘) | prod (AWS) |
 |---|---|---|
