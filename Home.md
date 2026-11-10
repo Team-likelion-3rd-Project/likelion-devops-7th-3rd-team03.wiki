@@ -1,22 +1,22 @@
 # Snipy Wiki
 
-> **단축 URL·QR 생성부터 유입 데이터 분석까지, 스마트한 마케팅 팀을 위한 올인원 링크 관리 플랫폼**
+> **단축 URL 생성부터 유입 데이터 분석까지, 마케팅 팀을 위한 링크 관리 플랫폼**
 > 
 > 프로젝트 소개는 [메인 README](https://github.com/Team-likelion-3rd-Project/likelion-devops-7th-3rd-team03)를 참고해주세요.
 
-![Snipy 하이브리드 아키텍처](images/diagrams/hybrid.drawio.png)
+![Snipy Hybrid 아키텍처](images/diagrams/hybrid.drawio.png)
 
 ---
 
 ## 문서 목록
 
 ### Start Here
-- **[기획 배경](기획-배경)** — 문제 정의, 목표, 범위
-- **[User Flows](User-Flows)** — 사용자 시나리오 흐름
+- **[기획 배경](기획-배경)** — 문제 정의, 목표, 범위, 일정
+- **[User Flows](User-Flows)** — 주요 사용자 흐름
 - **[UI Screens](UI-Screens)** — 주요 화면 스크린샷
 
 ### 아키텍처 & 설계
-- **[System Architecture](System-Architecture)** — 전체 구조(온프레미스 → 클라우드 → IaC), 실측 검증 결과
+- **[System Architecture](System-Architecture)** — dev(온프렘)·prod(AWS) 구조, 설계 결정, 검증 요약
 - **[ERD](ERD)** — DB 스키마
 - **[API Specification](API-Specification)** — API 엔드포인트 명세
 
