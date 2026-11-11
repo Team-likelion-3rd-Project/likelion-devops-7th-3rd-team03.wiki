@@ -15,17 +15,6 @@
 
 ---
 
-## 목적별 문서
-
-| 목적 | 문서 |
-|---|---|
-| 기획 의도와 사용자 흐름 | [기획 배경](기획-배경) → [User Flows](User-Flows) → [UI Screens](UI-Screens) |
-| 시스템 구조와 설계 결정 | [System Architecture](System-Architecture) → [ADR](ADR) |
-| 빌드·배포 과정 | [CI/CD](CI-CD) → [배포 가이드](배포-가이드) |
-| 장애·성능 검증 | [장애 시나리오](장애-시나리오) → [성능 테스트](성능-테스트) → [트러블슈팅](트러블슈팅) |
-
----
-
 ## 문서 목록
 
 ### Start Here
