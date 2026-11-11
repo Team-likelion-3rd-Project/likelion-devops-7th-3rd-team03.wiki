@@ -10,12 +10,12 @@ Snipy를 만들면서 내린 주요 설계 결정을 기록합니다. 각 결정
 | [ADR-002](#adr-002-클릭은-원본-로그로-적재하고-db에는-집계-결과만-저장) | 클릭은 원본 로그로 적재하고 DB에는 집계 결과만 저장 | 데이터 | 채택 | #14 |
 | [ADR-003](#adr-003-온프렘-수집-스택은-fluent-bit--seaweedfs--duckdb) | 온프렘 수집 스택은 Fluent Bit + SeaweedFS + DuckDB | 데이터 | 채택 | #17 |
 | [ADR-004](#adr-004-배포-설정은-kustomize-baseoverlay로-관리) | 배포 설정은 Kustomize base/overlay로 관리 | 배포 설정 | 채택 | #229 |
-| [ADR-005](#adr-005-push가-아닌-pull-방식-gitops-argo-cd) | Push가 아닌 Pull 방식 GitOps (Argo CD) | CI/CD | 채택 | #105 |
+| [ADR-005](#adr-005-push가-아닌-pull-방식-gitops-argo-cd) | Push가 아닌 Pull 방식 GitOps (Argo CD) | CI/CD | 채택 | #76, #151 |
 | [ADR-006](#adr-006-한-번-빌드한-이미지를-dev에서-prod로-승격) | 한 번 빌드한 이미지를 dev에서 prod로 승격 | CI/CD | 채택 | #105, #116, #119 |
 | [ADR-007](#adr-007-argo-rollouts-카나리--k6-자동-롤백) | Argo Rollouts 카나리 + k6 자동 롤백 | CI/CD | 채택 | #109, #110 |
 | [ADR-008](#adr-008-시크릿은-git에-평문으로-두지-않는다) | 시크릿은 Git에 평문으로 두지 않는다 | 보안 | 채택 | #156 |
 | [ADR-009](#adr-009-terraform은-github-actions에서-plan-승인-apply로-실행) | Terraform은 GitHub Actions에서 plan → 승인 → apply로 실행 | 인프라 | 채택 | #157 |
-| [ADR-010](#adr-010-dev-단축-url은-별도-nodeport로-수신) | dev 단축 URL은 별도 NodePort로 수신 | 네트워크 | 채택 | — |
+| [ADR-010](#adr-010-dev-단축-url은-별도-nodeport로-수신) | dev 단축 URL은 별도 NodePort로 수신 | 네트워크 | 채택 | #70 |
 
 > **새 ADR 추가 방법**: 아래 [템플릿](#템플릿)을 복사해 번호를 이어 붙이고 목록 표에 한 줄 추가합니다. 결정을 뒤집을 때는 기존 ADR을 지우지 않고 상태를 `대체됨(ADR-0XX)`으로 바꿉니다.
 
