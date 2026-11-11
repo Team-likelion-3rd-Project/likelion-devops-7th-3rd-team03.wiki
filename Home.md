@@ -6,15 +6,6 @@
 
 ![Snipy Hybrid 아키텍처](images/diagrams/hybrid.drawio.png)
 
-| 항목 | 구성 |
-|---|---|
-| 서비스 | `redirect-service`(단축 URL 리다이렉트), `management-service`(로그인·링크·통계 API), `frontend`(React) |
-| 환경 | dev는 온프렘 kubeadm 클러스터, prod는 AWS EKS(싱가포르 리전) |
-| 배포 | GitHub Actions로 빌드·검사 후 이미지 태그를 커밋하면 Argo CD가 동기화하고, Argo Rollouts가 카나리 배포 중 k6 검증에 실패하면 롤백 |
-| 인프라 | Terraform(PR에서 plan 확인 → 승인 → apply), Kustomize base·overlay |
-
----
-
 ## 문서 목록
 
 ### Start Here
