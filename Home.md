@@ -4,8 +4,6 @@
 >
 > 프로젝트 소개는 [메인 README](https://github.com/Team-likelion-3rd-Project/likelion-devops-7th-3rd-team03)를 참고해 주세요.
 
-![Snipy Hybrid 아키텍처](images/diagrams/hybrid.drawio.png)
-
 ## 문서 목록
 
 ### Start Here
