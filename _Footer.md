@@ -1,0 +1,1 @@
+**Snipy** · 멋쟁이사자처럼 DevOps 엔지니어 7기 3차 프로젝트 team03 · [저장소](https://github.com/Team-likelion-3rd-Project/likelion-devops-7th-3rd-team03) · [이슈 등록](https://github.com/Team-likelion-3rd-Project/likelion-devops-7th-3rd-team03/issues/new/choose) · 문서 수정 시 근거 이슈 번호(`#123`)를 함께 적어주세요.
