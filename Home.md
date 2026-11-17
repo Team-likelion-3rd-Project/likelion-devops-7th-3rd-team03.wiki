@@ -28,8 +28,10 @@
 
 ---
 
-| 이전 | | 다음 |
-|:---|:---:|---:|
-|  | [⬆ 맨 위로](#) · [🏠 Home](Home) | [기획 배경](기획-배경) ➡ |
+<table><tr>
+<td width="260" align="left"></td>
+<td width="260" align="center"><sub>바로가기</sub><br><a href="#"><b>⬆ 맨 위로</b></a> · <a href="Home"><b>🏠 Home</b></a></td>
+<td width="260" align="right"><sub>다음 ➡</sub><br><a href="기획-배경"><b>기획 배경</b></a></td>
+</tr></table>
 
 <!-- page-nav:end -->

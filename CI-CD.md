@@ -142,8 +142,10 @@ feature/#12-xxx ──PR──▶ develop ──(이미지 빌드·태그 커밋
 
 ---
 
-| 이전 | | 다음 |
-|:---|:---:|---:|
-| ⬅ [API Specification](API-Specification) | [⬆ 맨 위로](#) · [🏠 Home](Home) | [배포 가이드](배포-가이드) ➡ |
+<table><tr>
+<td width="260" align="left"><sub>⬅ 이전</sub><br><a href="API-Specification"><b>API Specification</b></a></td>
+<td width="260" align="center"><sub>바로가기</sub><br><a href="#"><b>⬆ 맨 위로</b></a> · <a href="Home"><b>🏠 Home</b></a></td>
+<td width="260" align="right"><sub>다음 ➡</sub><br><a href="배포-가이드"><b>배포 가이드</b></a></td>
+</tr></table>
 
 <!-- page-nav:end -->

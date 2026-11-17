@@ -218,8 +218,10 @@ GitHub Actions는 이미지 빌드와 태그 커밋까지만 담당하고, 실�
 
 ---
 
-| 이전 | | 다음 |
-|:---|:---:|---:|
-| ⬅ [UI Screens](UI-Screens) | [⬆ 맨 위로](#) · [🏠 Home](Home) | [ADR](ADR) ➡ |
+<table><tr>
+<td width="260" align="left"><sub>⬅ 이전</sub><br><a href="UI-Screens"><b>UI Screens</b></a></td>
+<td width="260" align="center"><sub>바로가기</sub><br><a href="#"><b>⬆ 맨 위로</b></a> · <a href="Home"><b>🏠 Home</b></a></td>
+<td width="260" align="right"><sub>다음 ➡</sub><br><a href="ADR"><b>ADR</b></a></td>
+</tr></table>
 
 <!-- page-nav:end -->

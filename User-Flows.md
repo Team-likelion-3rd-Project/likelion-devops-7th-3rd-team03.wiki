@@ -61,8 +61,10 @@ SNS·메시지의 단축 URL 클릭 -> 원본 URL로 이동(302) -> 클릭 기�
 
 ---
 
-| 이전 | | 다음 |
-|:---|:---:|---:|
-| ⬅ [기획 배경](기획-배경) | [⬆ 맨 위로](#) · [🏠 Home](Home) | [UI Screens](UI-Screens) ➡ |
+<table><tr>
+<td width="260" align="left"><sub>⬅ 이전</sub><br><a href="기획-배경"><b>기획 배경</b></a></td>
+<td width="260" align="center"><sub>바로가기</sub><br><a href="#"><b>⬆ 맨 위로</b></a> · <a href="Home"><b>🏠 Home</b></a></td>
+<td width="260" align="right"><sub>다음 ➡</sub><br><a href="UI-Screens"><b>UI Screens</b></a></td>
+</tr></table>
 
 <!-- page-nav:end -->

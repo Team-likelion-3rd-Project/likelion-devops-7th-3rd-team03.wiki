@@ -64,8 +64,10 @@
 
 ---
 
-| 이전 | | 다음 |
-|:---|:---:|---:|
-| ⬅ [User Flows](User-Flows) | [⬆ 맨 위로](#) · [🏠 Home](Home) | [System Architecture](System-Architecture) ➡ |
+<table><tr>
+<td width="260" align="left"><sub>⬅ 이전</sub><br><a href="User-Flows"><b>User Flows</b></a></td>
+<td width="260" align="center"><sub>바로가기</sub><br><a href="#"><b>⬆ 맨 위로</b></a> · <a href="Home"><b>🏠 Home</b></a></td>
+<td width="260" align="right"><sub>다음 ➡</sub><br><a href="System-Architecture"><b>System Architecture</b></a></td>
+</tr></table>
 
 <!-- page-nav:end -->

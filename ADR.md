@@ -430,8 +430,10 @@ Snipy를 만들면서 내린 주요 설계 결정을 기록합니다. 각 결정
 
 ---
 
-| 이전 | | 다음 |
-|:---|:---:|---:|
-| ⬅ [System Architecture](System-Architecture) | [⬆ 맨 위로](#) · [🏠 Home](Home) | [ERD](ERD) ➡ |
+<table><tr>
+<td width="260" align="left"><sub>⬅ 이전</sub><br><a href="System-Architecture"><b>System Architecture</b></a></td>
+<td width="260" align="center"><sub>바로가기</sub><br><a href="#"><b>⬆ 맨 위로</b></a> · <a href="Home"><b>🏠 Home</b></a></td>
+<td width="260" align="right"><sub>다음 ➡</sub><br><a href="ERD"><b>ERD</b></a></td>
+</tr></table>
 
 <!-- page-nav:end -->
