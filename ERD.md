@@ -446,3 +446,13 @@ Flyway 마이그레이션 스크립트를 통한 데이터베이스 스키마 �
 | `V11` | **링크 이전 재실행**<br>- V10 이후 배포 전환 중에 이전 버전 앱이 만든 링크(`workspace_id` NULL)를 NOT NULL 전환 직전에 한 번 더 이전 |
 | `V12` | **`links.workspace_id` NOT NULL 전환**<br>- RDS에서 FK가 걸린 컬럼의 변경이 막혀(ERROR 1832) 해당 세션만 FK 검사를 끄고 변경하도록 파일을 수정함 (#249). 이 시점 이후에는 #204 이전 버전 앱으로 롤백할 수 없음 |
 | `V6` | **`refresh_tokens` 테이블 신규 생성**<br>- JWT 리프레시 토큰의 안전한 보관(SHA-256 해시) 및 토큰 회전(Rotate) 관리를 위한 `refresh_tokens` 테이블 및 `user_id` 인덱스 생성 |
+
+<!-- page-nav:start (자동 생성: 순서는 _Sidebar 기준) -->
+
+---
+
+| 이전 | | 다음 |
+|:---|:---:|---:|
+| ⬅ [ADR](ADR) | [⬆ 맨 위로](#) · [🏠 Home](Home) | [API Specification](API-Specification) ➡ |
+
+<!-- page-nav:end -->

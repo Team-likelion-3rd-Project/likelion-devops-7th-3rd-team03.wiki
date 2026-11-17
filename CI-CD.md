@@ -137,3 +137,13 @@ feature/#12-xxx ──PR──▶ develop ──(이미지 빌드·태그 커밋
 | Terraform apply가 "plan이 다르다"며 멈춘다 | 승인 대기 중 코드나 자원이 바뀜 → 워크플로를 다시 실행해 새 plan을 승인합니다. |
 
 더 많은 사례는 [트러블슈팅](트러블슈팅)과 [배포 가이드 8장](배포-가이드#8-자주-겪은-문제)에 있습니다.
+
+<!-- page-nav:start (자동 생성: 순서는 _Sidebar 기준) -->
+
+---
+
+| 이전 | | 다음 |
+|:---|:---:|---:|
+| ⬅ [API Specification](API-Specification) | [⬆ 맨 위로](#) · [🏠 Home](Home) | [배포 가이드](배포-가이드) ➡ |
+
+<!-- page-nav:end -->

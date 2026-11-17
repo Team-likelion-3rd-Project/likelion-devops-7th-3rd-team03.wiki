@@ -59,3 +59,13 @@
 
 - 이름 변경
 - 워크스페이스 삭제 (개인 워크스페이스는 불가, 다른 멤버가 남아 있으면 불가, 삭제하면 링크도 모두 비활성화)
+
+<!-- page-nav:start (자동 생성: 순서는 _Sidebar 기준) -->
+
+---
+
+| 이전 | | 다음 |
+|:---|:---:|---:|
+| ⬅ [User Flows](User-Flows) | [⬆ 맨 위로](#) · [🏠 Home](Home) | [System Architecture](System-Architecture) ➡ |
+
+<!-- page-nav:end -->
